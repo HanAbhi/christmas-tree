@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas, at your fingertips</title>
+<meta name="theme-color" content="#040816">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+
+<section id="intro" aria-labelledby="intro-title">
+  <p class="eyebrow">An interactive gesture experience &middot; 2026</p>
+  <h1 id="intro-title">Christmas,<br><em>at your fingertips.</em></h1>
+  <p class="lede">Conjure a tree out of nothing but your hands. Wave, pinch and open your palm &mdash; the dark does the rest.</p>
+  <div class="intro-actions">
+    <button id="btn-begin" class="primary" type="button">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+      Wake the camera
+    </button>
+    <button id="btn-keys" class="link" type="button">Use keyboard instead</button>
+  </div>
+  <p class="intro-hint">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8c0 4-2.5 6-6 6-2.8 0-4.2-1.2-5.5-3.2L3.5 14a1.5 1.5 0 0 1 2.4-1.7L8 14.5"/></svg>
+    Raise your hand once the camera wakes.
+  </p>
+  <p class="privacy">The camera starts only when you press the button. Video is processed on this device and never uploaded.</p>
+</section>
+
+<header id="hud" class="hidden">
+  <div id="stage-chip" aria-live="polite">
+    <span class="chip-num" id="chip-num">01 / 05</span>
+    <span class="chip-name" id="chip-name">The Cosmic Void</span>
+    <span class="chip-dots" id="chip-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
+  <nav class="hud-buttons" aria-label="Controls">
+    <button id="btn-pause" type="button">Pause</button>
+    <button id="btn-cam" type="button" aria-pressed="false">Hide camera</button>
+    <button id="btn-restart" type="button">Restart</button>
+    <button id="btn-help" type="button" aria-haspopup="dialog">Help</button>
+  </nav>
+</header>
+
+<p id="hint" class="hidden" aria-live="polite"></p>
+
+<div id="cam-status" class="hidden" data-state="off" role="status">
+  <span class="dot" aria-hidden="true"></span><span id="cam-status-text">Camera off</span>
+</div>
+
+<figure id="preview" class="hidden">
+  <div class="preview-inner">
+    <video id="cam" playsinline muted></video>
+    <canvas id="cam-overlay" width="320" height="240"></canvas>
+  </div>
+  <figcaption id="pose-label">no hand</figcaption>
+</figure>
+
+<div id="finale" aria-live="polite">
+  <h2 id="finale-title" aria-label="Merry Christmas 2026"></h2>
+  <p id="finale-sub">Made with a little magic and a lot of code.</p>
+</div>
+
+<div id="paused" class="hidden" role="status">Paused</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="help">
+  <form method="dialog">
+    <h2>Gestures &amp; keys</h2>
+    <table>
+      <thead><tr><th>Gesture</th><th>Does</th><th>Key</th></tr></thead>
+      <tbody>
+        <tr><td>Wave side to side</td><td>Summon the ring and trunk</td><td>Space</td></tr>
+        <tr><td>Pinch</td><td>Grow the tree</td><td>Space</td></tr>
+        <tr><td>Pinch again</td><td>Place the star</td><td>Space</td></tr>
+        <tr><td>Open palm</td><td>Light the tree</td><td>Space</td></tr>
+        <tr><td>Swipe left or right</td><td>Spin the tree</td><td>&larr; &rarr;</td></tr>
+        <tr><td>Two hands apart or together</td><td>Zoom</td><td>&uarr; &darr;</td></tr>
+        <tr><td>Fist, then open wide</td><td>Scatter into dust</td><td>S</td></tr>
+        <tr><td>Hold a fist</td><td>Gather the dust back</td><td>G</td></tr>
+        <tr><td>Victory sign</td><td>Fireworks</td><td>V</td></tr>
+        <tr><td>&mdash;</td><td>Santa and reindeer fly by (also automatic after the finale)</td><td>R</td></tr>
+        <tr><td>&mdash;</td><td>Pause / hide camera / restart</td><td>P / H / X</td></tr>
+      </tbody>
+    </table>
+    <h3>Camera not working?</h3>
+    <p>Open the page on <code>localhost</code> or <code>https</code>, click the camera icon in the address bar and choose Allow, then reload. Close other apps that use the webcam. The keyboard keys always work.</p>
+    <button class="primary" value="close">Close</button>
+  </form>
+</dialog>
+
+<div id="fatal" class="hidden" role="alert"></div>
+
+<script>
+  // If the page was opened straight from disk without a build, the app code never loads: explain how to run it.
+  setTimeout(function () {
+    if (window.__xmasLoaded) return;
+    var d = document.createElement('div');
+    d.setAttribute('style', 'position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:32px;background:#040816;color:#e8eeff;font:16px/1.7 system-ui,sans-serif;text-align:center');
+    d.innerHTML = '<div style="max-width:560px"><h1 style="font-weight:400">This page needs to be started, not double-clicked</h1><p>In the project folder run <b>npm install</b> then <b>npm run dev</b> and open <b>http://localhost:5173</b>.<br>On Windows you can just double-click <b>start.bat</b>.<br>Or run <b>npm run build</b> and open <b>dist/index.html</b>.</p></div>';
+    document.body.appendChild(d);
+  }, 2500);
+</script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
